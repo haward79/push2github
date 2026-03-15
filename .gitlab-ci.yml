@@ -4,7 +4,9 @@ build-image:
   tags:
     - dind
   variables:
-    - BUILT_IMAGE_TAG: push2github:latest
+    DOCKER_BUILDKIT: 1
+    BUILT_IMAGE_TAG: $CI_REGISTRY/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/push2github:latest
   script:
     - docker build -t $BUILT_IMAGE_TAG .
+    - echo -n $CI_JOB_TOKEN | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
     - docker push $BUILT_IMAGE_TAG
