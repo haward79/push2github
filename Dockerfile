@@ -2,6 +2,8 @@ FROM alpine:3.23.3
 
 ENV SCRIPT_PATH=/usr/local/bin/push2github
 
+RUN apk add git openssh-client-default
+
 RUN cat > $SCRIPT_PATH <<'EOF'
 set -euo pipefail
 
@@ -18,8 +20,6 @@ cat "$GITHUB_AUTH_KEY" | base64 -d > "$GITHUB_AUTH_KEY_DECODED"
     echo 'Missing due to Empty: $GITHUB_AUTH_KEY_DECODED'
     exit 2
 }
-
-apk add git openssh-client-default
 
 git remote add github $GITHUB_URL
 git fetch origin $CI_COMMIT_BRANCH
